@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_player_info",
+  "source_file": "Floch_Goutard_code.sas",
+  "notes": "Section 1: player_info import, NA recoding and numeric conversion; 40-row sample of player_info.csv as inline datalines, libname pointed at the current directory.",
+  "source_blob_sha": "65340a96ebba144aa6f85ce23957d856e04ebab9",
+  "source_commit": "0515eaa3a4dc89ad56477c172600bbe5836ce406"
+}

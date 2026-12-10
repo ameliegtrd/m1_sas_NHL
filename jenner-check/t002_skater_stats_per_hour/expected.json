@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-10T05:20:35.968455Z",
+  "_captured_run_id": "r_879f479e966849ccb65326586d255505",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set PROJET.GAME_SKATER_STATS has 40 observations and 22 variables.",
+    "NOTE: The data set PROJET.GAME_SKATER_STATS2 has 40 observations and 22 variables.",
+    "NOTE: The data set PROJET.GAME_SKATER_STATS3 has 40 observations and 35 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": []
+  }
+}

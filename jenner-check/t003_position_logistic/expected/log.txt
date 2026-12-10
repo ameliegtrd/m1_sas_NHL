@@ -1,0 +1,420 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname Projet ".";
+NOTE: Library PROJET assigned path=..
+5
+6          /**********************************************************************************/
+7          /* 1 - Importation des données */
+8          /***********************************************************************************/
+9
+10         /* Import de la table player_info */
+11         data PROJET.player_info;
+12                   %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+13                   infile datalines delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+14                      informat player_id $9. ;
+15                      informat firstName $16. ;
+16                      informat lastName $21. ;
+17                      informat nationality $5. ;
+18                      informat birthCity $29. ;
+19                      informat primaryPosition $4. ;
+20                      informat birthDate anydtdtm40. ;
+21                      informat birthStateProvince $4. ;
+22                      informat height $9. ;
+23                      informat height_cm $6. ;
+24                      informat weight $3. ;
+25                      informat shootsCatches $3. ;
+26                      format player_id $9. ;
+27                      format firstName $16. ;
+28                      format lastName $21. ;
+29                      format nationality $5. ;
+30                      format birthCity $29. ;
+31                      format primaryPosition $4. ;
+32                      format birthDate datetime. ;
+33                      format birthStateProvince $4. ;
+34                      format height $9. ;
+35                      format height_cm $6. ;
+36                      format weight $3. ;
+37                      format shootsCatches $3. ;
+38                   input
+39                               player_id  $
+40                               firstName  $
+41                               lastName  $
+42                               nationality  $
+43                               birthCity  $
+44                               primaryPosition  $
+45                               birthDate
+46                               birthStateProvince  $
+47                               height  $
+48                               height_cm  $
+49                               weight  $
+50                               shootsCatches  $
+51                   ;
+52                   if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+53         datalines;
+72         ;
+73         run;
+
+NOTE: The data set PROJET.PLAYER_INFO has 17 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75
+76         /* recodage des valeurs manquantes */
+77         data PROJET.player_info;
+78         	set PROJET.player_info;
+79         	array char _character_;
+80         	array num _numeric_ ;
+81         	do over CHAR;
+82         		if CHAR="NA" then call missing(CHAR);
+83         	end;
+84         run;
+WARNING: The array CHAR has the same name as a function. Parenthesized references to CHAR are array references, not function references, for the rest of the DATA step.
+
+NOTE: There were 17 observations read from the data set PROJET.PLAYER_INFO.
+NOTE: The data set PROJET.PLAYER_INFO has 17 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         /* conversion des champs en format numérique, ajout du poids en kg et de shootsCatches en indicatrice */
+87         data PROJET.player_info (DROP =height_cm weight);
+88         	set PROJET.player_info;
+89         	attrib
+90         		new_height_cm format=best12.
+91         		new_weight format=best12.
+92         		weight_kg  format=best12.
+93         		shootsCatches_ind label="1 pour gauchers et 0 pour droitiers" format=best12.
+94         		IMC label="IMC (kg/m2)" format=best12.
+95         	;
+96         new_height_cm = input(height_cm, best12.) ;
+97         new_weight = input(weight, best12.) ;
+98         weight_kg = input(round(weight/2.2046,0.3), best12.) ;
+99         IMC = (weight_kg/((new_height_cm/100)**2));
+100        /* gauchers (1) comme référence et (0) pour droitiers*/
+101        if shootsCatches = "L" then shootsCatches_ind = 1;
+102        else if shootsCatches = "R" then shootsCatches_ind = 0;
+103        else shootsCatches_ind = .;
+104        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      98:25
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+
+NOTE: There were 17 observations read from the data set PROJET.PLAYER_INFO.
+NOTE: The data set PROJET.PLAYER_INFO has 17 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106
+107        /* Import table game_skater_stats */
+108         data PROJET.game_skater_stats;
+109                  %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+110                  infile datalines delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+111                     informat game_id $10. ;
+112                     informat player_id $9. ;
+113                     informat team_id $3. ;
+114                     informat timeOnIce $6.;
+115                     informat assists $2. ;
+116                     informat goals $2. ;
+117                     informat shots $3.;
+118                     informat hits $3.;
+119                     informat powerPlayGoals $3.;
+120                     informat powerPlayAssists $3.;
+121                     informat penaltyMinutes $3.;
+122                     informat faceOffWins $3.;
+123                     informat faceoffTaken $3.;
+124                     informat takeaways $3.;
+125                     informat giveaways $3.;
+126                     informat shortHandedGoals $3.;
+127                     informat shortHandedAssists $3.;
+128                     informat blocked $3.;
+129                     informat plusMinus $3.;
+130                     informat evenTimeOnIce $5.;
+131                     informat shortHandedTimeOnIce $5.;
+132                     informat powerPlayTimeOnIce $5.;
+133                  ;
+134                  input
+135                  	game_id  $
+136                  	player_id  $
+137                  	team_id  $
+138                  	timeOnIce  $
+139                  	assists  $
+140                  	goals  $
+141                  	shots  $
+142                  	hits  $
+143                  	powerPlayGoals  $
+144                  	powerPlayAssists  $
+145                  	penaltyMinutes  $
+146                  	faceOffWins  $
+147                  	faceoffTaken  $
+148                  	takeaways  $
+149                  	giveaways  $
+150                  	shortHandedGoals  $
+151                  	shortHandedAssists  $
+152                  	blocked  $
+153                  	plusMinus  $
+154                  	evenTimeOnIce  $
+155                  	shortHandedTimeOnIce  $
+156                  	powerPlayTimeOnIce  $
+157                  ;
+158                  if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+159        datalines;
+211        ;
+212        run;
+
+NOTE: The data set PROJET.GAME_SKATER_STATS has 50 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+213
+214        /* recodage des valeurs manquantes */
+215        data PROJET.game_skater_stats;
+216        	set PROJET.game_skater_stats;
+217        	array char _character_;
+218        	array num _numeric_ ;
+219         	do over CHAR;
+220            	if CHAR="NA" then call missing(CHAR);
+221        	end;
+222        run;
+WARNING: The array CHAR has the same name as a function. Parenthesized references to CHAR are array references, not function references, for the rest of the DATA step.
+
+NOTE: There were 50 observations read from the data set PROJET.GAME_SKATER_STATS.
+NOTE: The data set PROJET.GAME_SKATER_STATS has 50 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+223
+224        /* conversion des champs en format numérique */
+225        data PROJET.game_skater_stats (DROP = timeOnIce assists goals shots hits powerPlayGoals powerPlayAssists penaltyMinutes faceOffWins faceoffTaken takeaways giveaways shortHandedGoals shortHandedAssists blocked plusMinus evenTimeOnIce shortHandedTimeOnIce powerPlayTimeOnIce);
+226        	set PROJET.game_skater_stats;
+227        	new_timeOnIce = input(timeOnIce, best12.) ;
+228        	new_assists = input(assists, best12.) ;
+229        	new_goals = input(goals, best12.);
+230        	new_shots = input(shots, best12.);
+231        	new_hits = input(hits, best12.);
+232        	new_powerPlayGoals = input(powerPlayGoals, best12.);
+233        	new_powerPlayAssists = input(powerPlayAssists, best12.);
+234        	new_penaltyMinutes = input(penaltyMinutes, best12.);
+235        	new_faceOffWins = input(faceOffWins, best12.);
+236        	new_faceoffTaken = input(faceoffTaken, best12.);
+237        	new_takeaways = input(takeaways, best12.);
+238        	new_giveaways = input(giveaways, best12.);
+239        	new_shortHandedGoals = input(shortHandedGoals, best12.);
+240        	new_shortHandedAssists = input(shortHandedAssists, best12.);
+241        	new_blocked = input(blocked, best12.);
+242        	new_plusMinus = input(plusMinus, best12.);
+243        	new_evenTimeOnIce = input(evenTimeOnIce, best12.);
+244        	new_shortHandedTimeOnIce = input(shortHandedTimeOnIce, best12.);
+245        	new_powerPlayTimeOnIce = input(powerPlayTimeOnIce, best12.);
+246        run;
+
+NOTE: There were 50 observations read from the data set PROJET.GAME_SKATER_STATS.
+NOTE: The data set PROJET.GAME_SKATER_STATS has 50 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+247
+248        /* on remplace les 0 par 1 dans les colonnes new_timeOnIce shortHandedTimeOnIce et powerPlayTimeOnIce */
+249        data PROJET.game_skater_stats2 (DROP = new_timeOnIce new_shortHandedTimeOnIce new_powerPlayTimeOnIce);
+250           set PROJET.game_skater_stats;
+251           attrib
+252           timeOnIce format = best12.
+253           shortHandedTimeOnIce format= best12.
+254           powerPlayTimeOnIce format= best12.
+255           ;
+256           if new_timeOnIce = 0 then timeOnIce = 1;
+257           else timeOnIce = new_timeOnIce;
+258           if new_shortHandedTimeOnIce = 0 then shortHandedTimeOnIce = 1 ;
+259           else shortHandedTimeOnIce = new_shortHandedTimeOnIce ;
+260           if new_powerPlayTimeOnIce = 0 then powerPlayTimeOnIce = 1 ;
+261           else powerPlayTimeOnIce = new_powerPlayTimeOnIce ;
+262        run ;
+
+NOTE: There were 50 observations read from the data set PROJET.GAME_SKATER_STATS.
+NOTE: The data set PROJET.GAME_SKATER_STATS2 has 50 observations and 22 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+263
+264        /* on ramène les données au temps de jeu en heure */
+265        data PROJET.game_skater_stats3;
+266        	set PROJET.game_skater_stats2;
+267        	attrib
+268        	assists_pertime_hour format=best12.
+269        	goals_pertime_hour format=best12.
+270        	shots_pertime_hour format=best12.
+271        	hits_pertime_hour format=best12.
+272        	powerPlayGoals_pertime_hour format=best12.
+273        	powerPlayAssists_pertime_hour format=best12.
+274        	faceOffWins_pertime_hour format=best12.
+275        	faceoffTaken_pertime_hour format=best12.
+276        	takeaways_pertime_hour format=best12.
+277        	giveaways_pertime_hour format=best12.
+278        	shortHandedGoals_pertime_hour format=best12.
+279        	shortHandedAssists_pertime_hour format=best12.
+280        	blocked_pertime_hour format=best12.
+281        	;
+282        	assists_pertime_hour = (new_assists/timeOnIce)*60*60 ;
+283        	goals_pertime_hour = (new_goals/timeOnIce)*60*60;
+284        	shots_pertime_hour = (new_shots/timeOnIce)*60*60;
+285        	hits_pertime_hour = (new_hits/timeOnIce)*60*60;
+286        	powerPlayGoals_pertime_hour = (new_powerPlayGoals/powerPlayTimeOnIce)*60*60;
+287        	powerPlayAssists_pertime_hour = (new_powerPlayAssists/powerPlayTimeOnIce)*60*60;
+288        	faceOffWins_pertime_hour = (new_faceOffWins/timeOnIce)*60*60;
+289        	faceoffTaken_pertime_hour = (new_faceoffTaken/timeOnIce)*60*60;
+290        	takeaways_pertime_hour = (new_takeaways/timeOnIce)*60*60;
+291        	giveaways_pertime_hour = (new_giveaways/timeOnIce)*60*60;
+292        	shortHandedGoals_pertime_hour = (new_shortHandedGoals/shortHandedTimeOnIce)*60*60;
+293        	shortHandedAssists_pertime_hour = (new_shortHandedAssists/shortHandedTimeOnIce)*60*60;
+294        	blocked_pertime_hour = (new_blocked/timeOnIce)*60*60;
+295        run;
+
+NOTE: There were 50 observations read from the data set PROJET.GAME_SKATER_STATS2.
+NOTE: The data set PROJET.GAME_SKATER_STATS3 has 50 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+296
+297        PROC SORT DATA=PROJET.game_skater_stats3 NODUPKEY OUT = PROJET.game_skater_stats_final;
+298        BY game_id player_id team_id;
+299        RUN; /* plus de doublons pour game_skater_stats */
+NOTE: There were 50 observations read from the data set PROJET.GAME_SKATER_STATS3.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set PROJET.GAME_SKATER_STATS_FINAL has 50 observations and 35 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+300
+301        PROC SQL;
+302           CREATE TABLE PROJET.player_info_final AS
+303           SELECT *
+304           FROM PROJET.player_info
+305           WHERE primaryPosition IS NOT NULL;
+306        QUIT; /* aucune valeur nulle dans la colonne primaryPosition */
+NOTE: Table PROJET.PLAYER_INFO_FINAL created, with 17 rows and 15 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+307
+308        PROC SQL;
+309           CREATE TABLE PROJET.skaterStats_playerInfos AS
+310           SELECT skater.*, player.*
+311           FROM PROJET.game_skater_stats_final as skater INNER JOIN PROJET.player_info_final as player ON skater.player_id = player.player_id;
+312        QUIT;
+WARNING: Variable player_id already exists on file PROJET.SKATERSTATS_PLAYERINFOS.
+NOTE: Table PROJET.SKATERSTATS_PLAYERINFOS created, with 50 rows and 49 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+313
+314        data PROJET.skaterstats_playerinfosC;
+315           set PROJET.skaterstats_playerinfos;
+316           ;
+317           if primaryPosition = 'C' then primaryPosition = 1 ;
+318           else primaryPosition = 0 ;
+319        run ;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      317:52   318:27
+
+NOTE: There were 50 observations read from the data set PROJET.SKATERSTATS_PLAYERINFOS.
+NOTE: The data set PROJET.SKATERSTATS_PLAYERINFOSC has 50 observations and 49 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+320
+321        /* table des joueurs défenseurs (D) */
+322        data PROJET.skaterstats_playerinfosD;
+323           set PROJET.skaterstats_playerinfos;
+324           ;
+325           if primaryPosition = 'D' then primaryPosition = 1 ;
+326           else primaryPosition = 0 ;
+327        run ;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      325:52   326:27
+
+NOTE: There were 50 observations read from the data set PROJET.SKATERSTATS_PLAYERINFOS.
+NOTE: The data set PROJET.SKATERSTATS_PLAYERINFOSD has 50 observations and 49 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+328
+329        proc logistic data=PROJET.skaterstats_playerinfosD DESCENDING;
+330        model primaryPosition(event='1') = timeOnIce
+331        assists_pertime_hour
+332        goals_pertime_hour
+333        shots_pertime_hour
+334        hits_pertime_hour
+335        powerPlayGoals_pertime_hour
+336        powerPlayAssists_pertime_hour
+337        new_penaltyMinutes
+338        faceOffTaken_pertime_hour
+339        faceOffWins_pertime_hour
+340        giveaways_pertime_hour
+341        takeaways_pertime_hour
+342        shortHandedGoals_pertime_hour
+343        shortHandedAssists_pertime_hour
+344        blocked_pertime_hour
+345        ShootsCatches_ind
+346        new_height_cm
+347        IMC / SELECTION=stepwise slentry=0.05 rsquare;
+348        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+349
+350        proc logistic data=PROJET.skaterstats_playerinfosC;
+351        model primaryPosition(event='1') = timeOnIce
+352        assists_pertime_hour
+353        goals_pertime_hour
+354        shots_pertime_hour
+355        hits_pertime_hour
+356        powerPlayGoals_pertime_hour
+357        powerPlayAssists_pertime_hour
+358        new_penaltyMinutes
+359        faceOffTaken_pertime_hour
+360        faceOffWins_pertime_hour
+361        giveaways_pertime_hour
+362        takeaways_pertime_hour
+363        shortHandedGoals_pertime_hour
+364        shortHandedAssists_pertime_hour
+365        blocked_pertime_hour
+366        ShootsCatches_ind
+367        new_height_cm
+368        IMC/ SELECTION=stepwise slentry=0.05 rsquare;
+369        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

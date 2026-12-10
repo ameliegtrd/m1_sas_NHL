@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_skater_stats_per_hour",
+  "source_file": "Floch_Goutard_code.sas",
+  "notes": "Section 1: game_skater_stats import, conversion and per-hour rates; 40 sampled rows of the zipped CSV as inline datalines.",
+  "source_blob_sha": "65340a96ebba144aa6f85ce23957d856e04ebab9",
+  "source_commit": "0515eaa3a4dc89ad56477c172600bbe5836ce406"
+}

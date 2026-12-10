@@ -1,0 +1,115 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname Projet ".";
+NOTE: Library PROJET assigned path=..
+5
+6          /**********************************************************************************/
+7          /* 1 - Importation des données */
+8          /***********************************************************************************/
+9
+10         /* Import de la table player_info */
+11         data PROJET.player_info;
+12                   %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+13                   infile datalines delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+14                      informat player_id $9. ;
+15                      informat firstName $16. ;
+16                      informat lastName $21. ;
+17                      informat nationality $5. ;
+18                      informat birthCity $29. ;
+19                      informat primaryPosition $4. ;
+20                      informat birthDate anydtdtm40. ;
+21                      informat birthStateProvince $4. ;
+22                      informat height $9. ;
+23                      informat height_cm $6. ;
+24                      informat weight $3. ;
+25                      informat shootsCatches $3. ;
+26                      format player_id $9. ;
+27                      format firstName $16. ;
+28                      format lastName $21. ;
+29                      format nationality $5. ;
+30                      format birthCity $29. ;
+31                      format primaryPosition $4. ;
+32                      format birthDate datetime. ;
+33                      format birthStateProvince $4. ;
+34                      format height $9. ;
+35                      format height_cm $6. ;
+36                      format weight $3. ;
+37                      format shootsCatches $3. ;
+38                   input
+39                               player_id  $
+40                               firstName  $
+41                               lastName  $
+42                               nationality  $
+43                               birthCity  $
+44                               primaryPosition  $
+45                               birthDate
+46                               birthStateProvince  $
+47                               height  $
+48                               height_cm  $
+49                               weight  $
+50                               shootsCatches  $
+51                   ;
+52                   if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+53         datalines;
+72         ;
+73         run;
+
+NOTE: The data set PROJET.PLAYER_INFO has 17 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75
+76         /* recodage des valeurs manquantes */
+77         data PROJET.player_info;
+78         	set PROJET.player_info;
+79         	array char _character_;
+80         	array num _numeric_ ;
+81         	do over CHAR;
+82         		if CHAR="NA" then call missing(CHAR);
+83         	end;
+84         run;
+WARNING: The array CHAR has the same name as a function. Parenthesized references to CHAR are array references, not function references, for the rest of the DATA step.
+
+NOTE: There were 17 observations read from the data set PROJET.PLAYER_INFO.
+NOTE: The data set PROJET.PLAYER_INFO has 17 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85
+86         /* conversion des champs en format numérique, ajout du poids en kg et de shootsCatches en indicatrice */
+87         data PROJET.player_info (DROP =height_cm weight);
+88         	set PROJET.player_info;
+89         	attrib
+90         		new_height_cm format=best12.
+91         		new_weight format=best12.
+92         		weight_kg  format=best12.
+93         		shootsCatches_ind label="1 pour gauchers et 0 pour droitiers" format=best12.
+94         		IMC label="IMC (kg/m2)" format=best12.
+95         	;
+96         new_height_cm = input(height_cm, best12.) ;
+97         new_weight = input(weight, best12.) ;
+98         weight_kg = input(round(weight/2.2046,0.3), best12.) ;
+99         IMC = (weight_kg/((new_height_cm/100)**2));
+100        /* gauchers (1) comme référence et (0) pour droitiers*/
+101        if shootsCatches = "L" then shootsCatches_ind = 1;
+102        else if shootsCatches = "R" then shootsCatches_ind = 0;
+103        else shootsCatches_ind = .;
+104        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      98:25
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+
+NOTE: There were 17 observations read from the data set PROJET.PLAYER_INFO.
+NOTE: The data set PROJET.PLAYER_INFO has 17 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
