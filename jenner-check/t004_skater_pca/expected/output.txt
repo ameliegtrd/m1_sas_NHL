@@ -1,0 +1,164 @@
+                                                   The Jenner System             05:20 Thursday, December 10, 2026     1
+
+                                                 The PRINCOMP Procedure
+
+                                                 Observations        17
+                                                 Variables           18
+
+                                                   Simple Statistics
+
+           moy_timeOnIce  moy_assists    moy_goals    moy_shots     moy_hits  moy_powerPlayGoals  moy_powerPlayAssists
+
+ Mean        834.3039216  0.923002449  0.346780437  5.005546051  5.631928368         1.055539628           1.542429450
+ StD         291.9319879  1.485915816  0.644689489  3.816988463  3.619413548         2.995296486           3.479383276
+
+            moy_penaltyMinutes  moy_faceOffTaken  moy_faceOffWins  moy_giveaways  moy_takeaways  moy_shortHandedGoals
+
+  Mean             0.725490196       20.12256318      10.90015344    1.314276433    1.275862559           0.000000000
+  StD              1.094400484       24.90708788      13.83716512    1.817933052    1.466438066           0.000000000
+
+                        moy_shortHandedAssists  moy_blocked  shootsCatches_ind  new_height_cm          IMC
+
+              Mean                 0.000000000  2.470581113        0.588235294    186.4658824  26.34462844
+              StD                  0.000000000  1.871831669        0.507299656      6.6634967   1.54325396
+
+                                                  Correlation Matrix
+
+                                                    moy_timeOnIce  moy_assists  moy_goals  moy_shots  moy_hits
+
+         moy_timeOnIce                                     1.0000       0.0727     0.0911     0.1613   -0.5499
+         moy_assists                                       0.0727       1.0000     0.4008     0.2657   -0.3829
+         moy_goals                                         0.0911       0.4008     1.0000     0.6989   -0.1906
+         moy_shots                                         0.1613       0.2657     0.6989     1.0000   -0.3415
+         moy_hits                                         -0.5499      -0.3829    -0.1906    -0.3415    1.0000
+         moy_powerPlayGoals                                0.1639       0.8161     0.6357     0.4472   -0.3498
+         moy_powerPlayAssists                              0.3547       0.7416     0.5208     0.4963   -0.4106
+         moy_penaltyMinutes                               -0.1412      -0.1453    -0.2942    -0.1942    0.2323
+         moy_faceOffTaken                                 -0.4601      -0.0173     0.2411     0.0209    0.1934
+         moy_faceOffWins                                  -0.4738       0.0190     0.2481     0.0279    0.2324
+         moy_giveaways                                    -0.1524      -0.0869     0.2783     0.2358    0.3071
+         moy_takeaways                                    -0.0882       0.1495     0.3951     0.3234    0.1486
+         moy_shortHandedGoals                              0.0000       0.0000     0.0000     0.0000    0.0000
+         moy_shortHandedAssists                            0.0000       0.0000     0.0000     0.0000    0.0000
+         moy_blocked                                       0.3595       0.0742    -0.2581    -0.2025   -0.4418
+         shootsCatches_ind       ShootsCatches_ind         0.3858       0.2680     0.1808     0.1838   -0.3985
+         new_height_cm                                     0.2084      -0.2434     0.2997    -0.1861    0.3159
+         IMC                                              -0.0157      -0.0449    -0.3515    -0.0365    0.0552
+
+                                                   moy_powerPlayGoals  moy_powerPlayAssists  moy_penaltyMinutes
+
+        moy_timeOnIce                                          0.1639                0.3547             -0.1412
+        moy_assists                                            0.8161                0.7416             -0.1453
+        moy_goals                                              0.6357                0.5208             -0.2942
+        moy_shots                                              0.4472                0.4963             -0.1942
+        moy_hits                                              -0.3498               -0.4106              0.2323
+        moy_powerPlayGoals                                     1.0000                0.8737             -0.1451
+        moy_powerPlayAssists                                   0.8737                1.0000              0.0189
+        moy_penaltyMinutes                                    -0.1451                0.0189              1.0000
+        moy_faceOffTaken                                       0.2822                0.1663              0.1294
+        moy_faceOffWins                                        0.3188                0.2019              0.2826
+        moy_giveaways                                         -0.1512               -0.1553              0.0467
+        moy_takeaways                                          0.4507                0.4029             -0.2072
+        moy_shortHandedGoals                                   0.0000                0.0000              0.0000
+        moy_shortHandedAssists                                 0.0000                0.0000              0.0000
+        moy_blocked                                            0.0253                0.0281              0.0408
+        shootsCatches_ind       ShootsCatches_ind              0.3039                0.3823             -0.0287
+        new_height_cm                                         -0.0450               -0.0713              0.0201
+        IMC                                                   -0.1481                0.0370              0.5165
+
+                                                  moy_faceOffTaken  moy_faceOffWins  moy_giveaways  moy_takeaways
+
+       moy_timeOnIce                                       -0.4601          -0.4738        -0.1524        -0.0882
+       moy_assists                                         -0.0173           0.0190        -0.0869         0.1495
+       moy_goals                                            0.2411           0.2481         0.2783         0.3951
+       moy_shots                                            0.0209           0.0279         0.2358         0.3234
+       moy_hits                                             0.1934           0.2324         0.3071         0.1486
+       moy_powerPlayGoals                                   0.2822           0.3188        -0.1512         0.4507
+       moy_powerPlayAssists                                 0.1663           0.2019        -0.1553         0.4029
+       moy_penaltyMinutes                                   0.1294           0.2826         0.0467        -0.2072
+       moy_faceOffTaken                                     1.0000           0.9756        -0.2836         0.3695
+       moy_faceOffWins                                      0.9756           1.0000        -0.2249         0.3352
+       moy_giveaways                                       -0.2836          -0.2249         1.0000        -0.0776
+       moy_takeaways                                        0.3695           0.3352        -0.0776         1.0000
+       moy_shortHandedGoals                                 0.0000           0.0000         0.0000         0.0000
+       moy_shortHandedAssists                               0.0000           0.0000         0.0000         0.0000
+       moy_blocked                                         -0.3315          -0.3757        -0.4220        -0.2657
+       shootsCatches_ind       ShootsCatches_ind            0.1900           0.1294        -0.1343         0.1162
+       new_height_cm                                       -0.0005           0.0162         0.1864         0.0824
+       IMC                                                 -0.1988          -0.0867         0.4282        -0.2656
+
+                                           moy_shortHandedGoals  moy_shortHandedAssists  moy_blocked  shootsCatches_ind
+
+moy_timeOnIce                                            0.0000                  0.0000       0.3595             0.3858
+moy_assists                                              0.0000                  0.0000       0.0742             0.2680
+moy_goals                                                0.0000                  0.0000      -0.2581             0.1808
+moy_shots                                                0.0000                  0.0000      -0.2025             0.1838
+moy_hits                                                 0.0000                  0.0000      -0.4418            -0.3985
+moy_powerPlayGoals                                       0.0000                  0.0000       0.0253             0.3039
+moy_powerPlayAssists                                     0.0000                  0.0000       0.0281             0.3823
+moy_penaltyMinutes                                       0.0000                  0.0000       0.0408            -0.0287
+moy_faceOffTaken                                         0.0000                  0.0000      -0.3315             0.1900
+moy_faceOffWins                                          0.0000                  0.0000      -0.3757             0.1294
+moy_giveaways                                            0.0000                  0.0000      -0.4220            -0.1343
+moy_takeaways                                            0.0000                  0.0000      -0.2657             0.1162
+moy_shortHandedGoals                                     1.0000                  0.0000       0.0000             0.0000
+moy_shortHandedAssists                                   0.0000                  1.0000       0.0000             0.0000
+moy_blocked                                              0.0000                  0.0000       1.0000             0.0001
+shootsCatches_ind       ShootsCatches_ind                0.0000                  0.0000       0.0001             1.0000
+new_height_cm                                            0.0000                  0.0000      -0.1873             0.1354
+IMC                                                      0.0000                  0.0000      -0.1655            -0.0222
+
+                                                                      new_height_cm       IMC
+
+                           moy_timeOnIce                                     0.2084   -0.0157
+                           moy_assists                                      -0.2434   -0.0449
+                           moy_goals                                         0.2997   -0.3515
+                           moy_shots                                        -0.1861   -0.0365
+                           moy_hits                                          0.3159    0.0552
+                           moy_powerPlayGoals                               -0.0450   -0.1481
+                           moy_powerPlayAssists                             -0.0713    0.0370
+                           moy_penaltyMinutes                                0.0201    0.5165
+                           moy_faceOffTaken                                 -0.0005   -0.1988
+                           moy_faceOffWins                                   0.0162   -0.0867
+                           moy_giveaways                                     0.1864    0.4282
+                           moy_takeaways                                     0.0824   -0.2656
+                           moy_shortHandedGoals                              0.0000    0.0000
+                           moy_shortHandedAssists                            0.0000    0.0000
+                           moy_blocked                                      -0.1873   -0.1655
+                           shootsCatches_ind       ShootsCatches_ind         0.1354   -0.0222
+                           new_height_cm                                     1.0000   -0.2781
+                           IMC                                              -0.2781    1.0000
+
+                                     Eigenvalues of the Correlation Matrix          
+
+                                      Eigenvalue  Difference  Proportion  Cumulative
+
+                                   1  4.26141032  1.18568971      0.2367      0.2367
+                                   2  3.07572061  1.07467883      0.1709      0.4076
+                                   3  2.00104179  0.19700311      0.1112      0.5188
+                                   4  1.80403867  0.44980990      0.1002      0.6190
+                                   5  1.35422878  0.35422878      0.0752      0.6942
+                                   6  1.00000000                  0.0556      0.7498
+
+                                                     Eigenvectors                                             
+
+                                                       Prin1     Prin2     Prin3     Prin4     Prin5     Prin6
+
+         moy_timeOnIce                              0.122399  -.412873  0.054742  -.105561  0.400741  0.000000
+         moy_assists                                0.348011  -.117904  -.038355  0.209498  -.184144  0.000000
+         moy_goals                                  0.366017  0.106783  0.321444  -.151759  0.005918  -.000000
+         moy_shots                                  0.308482  -.023699  0.315012  0.088056  -.172709  -.000000
+         moy_hits                                   -.229256  0.383054  0.152662  -.051347  0.026716  0.000000
+         moy_powerPlayGoals                         0.444956  0.008664  -.045465  0.098906  -.037024  -.000000
+         moy_powerPlayAssists                       0.423183  -.066429  -.028507  0.215342  0.101795  0.000000
+         moy_penaltyMinutes                         -.127146  0.121212  -.148404  0.470273  0.374178  -.000000
+         moy_faceOffTaken                           0.156351  0.449175  -.302667  -.012013  0.069486  -.000000
+         moy_faceOffWins                            0.151037  0.465363  -.273477  0.086459  0.104602  -.000000
+         moy_giveaways                              -.079873  0.074065  0.613262  0.204745  0.016398  -.000000
+         moy_takeaways                              0.254704  0.233904  0.050171  -.167898  -.074168  0.000000
+         moy_shortHandedGoals                       0.000000  0.000000  -.000000  -.000000  -.000000  0.349031
+         moy_shortHandedAssists                     0.000000  0.000000  0.000000  0.000000  0.000000  0.937111
+         moy_blocked                                -.026285  -.374262  -.341103  -.072219  -.032134  -.000000
+         shootsCatches_ind       ShootsCatches_ind  0.228649  -.085416  -.095243  0.026235  0.489526  0.000000
+         new_height_cm                              -.015699  0.103640  0.233703  -.369985  0.587073  -.000000
+         IMC                                        -.131355  -.033661  0.140427  0.643205  0.127734  0.000000

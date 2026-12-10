@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_position_logistic",
+  "source_file": "Floch_Goutard_code.sas",
+  "notes": "Sections 3-7: skater/player join then the D and C logistic regressions; 24 players and ~70 rows sampled from the CSVs as inline datalines.",
+  "source_blob_sha": "65340a96ebba144aa6f85ce23957d856e04ebab9",
+  "source_commit": "0515eaa3a4dc89ad56477c172600bbe5836ce406"
+}

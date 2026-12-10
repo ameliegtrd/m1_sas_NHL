@@ -1,0 +1,328 @@
+                                                   The Jenner System             05:20 Thursday, December 10, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                     
+
+                               Data Set                   PROJET.SKATERSTATS_PLAYERINFOSD
+                               Response Variable          primaryPosition                
+                               Number of Response Levels  2                              
+                               Model                      binary logit                   
+                               Optimization Technique     Fisher's scoring               
+
+                                         Number of Observations Read        50
+                                         Number of Observations Used        50
+
+                                                   Response Profile                
+                                      Probability modeled is primaryPosition='1'   
+
+                                    Ordered Value  primaryPosition  Total Frequency
+                                    -------------  ---------------  ---------------
+                                                1  1                             15
+                                                2  0                             35
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 61.086
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               37.7284        16      0.0017
+
+                                           Step 1. Effect timeOnIce entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.086                    33.498
+                                  SC                 64.998                    37.322
+                                  -2 Log L           61.086                    29.498
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     31.5881         1      <.0001
+                                   Score                23.3689         1      <.0001
+                                   Wald                  9.3716         1      0.0022
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               23.9058        15      0.0667
+
+                                      Step 2. Effect faceoffTaken_pertime entered:
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.086                    12.283
+                                  SC                 64.998                    18.019
+                                  -2 Log L           61.086                     6.283
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     54.8036         2      <.0001
+                                   Score                27.0084         2      <.0001
+                                   Wald                  5.8591         2      0.0534
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                3.6550        14      0.9972
+
+                                    Step 3. Effect faceoffTaken_pertime is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                63.086                    33.498
+                                  SC                 64.998                    37.322
+                                  -2 Log L           61.086                    29.498
+
+                                  R-Square    0.4683  Max-rescaled R-Square    0.6641
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     31.5881         1      <.0001
+                                   Score                23.3689         1      <.0001
+                                   Wald                  9.3716         1      0.0022
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               23.9058        15      0.0667
+
+      NOTE: Model building terminates because the last effect entered is removed by the Wald statistic criterion.
+
+                                             Summary of Stepwise Selection                                              
+
+                            Effect
+    Step  Entered               Removed                     DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+--------  --------------------  --------------------  --------  ---------  ----------------  ---------------  ----------
+       1  timeOnIce                                          1          1           23.3689                       <.0001
+       2  faceoffTaken_pertime                               1          2           10.8468                       0.0010
+       3                        faceoffTaken_pertime         1          1                             0.4681      0.4939
+
+                                                   Variables Selected
+
+                                                   Variable 
+                                                   ---------
+                                                   timeOnIce
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1  -11.1559          3.5618           9.8098      0.0017
+                       timeOnIce         1    0.0109         0.00357           9.3716      0.0022
+
+                                                 Odds Ratio Estimates                 
+
+                                                            95% Wald Confidence Limits
+                                 Effect     Point Estimate                            
+                                 ---------  --------------  ------------  ------------
+                                 timeOnIce           1.011         1.004         1.018
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      93.9  Somers' D     0.878
+                             Percent Discordant       6.1  Gamma         0.878
+                             Percent Tied             0.0  Tau-a         0.376
+                             Pairs                    525  c             0.939
+
+                                                   The Jenner System             05:20 Thursday, December 10, 2026     2
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                     
+
+                               Data Set                   PROJET.SKATERSTATS_PLAYERINFOSC
+                               Response Variable          primaryPosition                
+                               Number of Response Levels  2                              
+                               Model                      binary logit                   
+                               Optimization Technique     Fisher's scoring               
+
+                                         Number of Observations Read        50
+                                         Number of Observations Used        50
+
+                                                   Response Profile                
+                                      Probability modeled is primaryPosition='1'   
+
+                                    Ordered Value  primaryPosition  Total Frequency
+                                    -------------  ---------------  ---------------
+                                                1  0                             36
+                                                2  1                             14
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 59.295
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               41.5627        16      0.0005
+
+                                      Step 1. Effect faceoffTaken_pertime entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                61.295                    41.579
+                                  SC                 63.207                    45.403
+                                  -2 Log L           59.295                    37.579
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     21.7160         1      <.0001
+                                   Score                21.4477         1      <.0001
+                                   Wald                 14.2115         1      0.0002
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               31.4620        15      0.0076
+
+                                       Step 2. Effect shootsCatches_ind entered:
+
+                                                Model Convergence Status          
+
+                                      Complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate does not exist.                                                                                                                             
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                61.295                     6.094
+                                  SC                 63.207                    11.830
+                                  -2 Log L           59.295                     0.094
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     59.2015         2      <.0001
+                                   Score                30.9557         2      <.0001
+                                   Wald                  0.9799         2      0.6127
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                0.0473        14      1.0000
+
+                                    Step 3. Effect faceoffTaken_pertime is removed:
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                61.295                    44.168
+                                  SC                 63.207                    47.992
+                                  -2 Log L           59.295                    40.168
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     19.1271         1      <.0001
+                                   Score                14.0805         1      0.0002
+                                   Wald                  0.0123         1      0.9117
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               26.7082        15      0.0312
+
+                                      Step 4. Effect shootsCatches_ind is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 59.295
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               41.5627        16      0.0005
+
+      NOTE: Model building terminates because the last effect entered is removed by the Wald statistic criterion.
+
+                                             Summary of Stepwise Selection                                              
+
+                            Effect
+    Step  Entered               Removed                     DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+--------  --------------------  --------------------  --------  ---------  ----------------  ---------------  ----------
+       1  faceoffTaken_pertime                               1          1           21.4477                       <.0001
+       2  shootsCatches_ind                                  1          2           17.6127                       <.0001
+       3                        faceoffTaken_pertime         1          1                             0.9347      0.3336
+       4                        shootsCatches_ind            1          0                             0.0123      0.9117
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -0.9445          0.3150           8.9914      0.0027
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    504  c             0.500
+
